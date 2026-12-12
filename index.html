@@ -103,6 +103,18 @@ let products = JSON.parse(localStorage.getItem("fr_products") || "null") || [
 const whatsappNumber = "01861614695";
 
 function save(){
+if (!products.some(p => p.name === "Green Hoodie")) {
+  products.push({
+    name: "Green Hoodie",
+    price: 650,
+    image: "green-hoodie.webp",
+    category: "Men's Fashion",
+    color: "Dark Green",
+    sizes: ["M", "L", "XL"]
+  });
+  save();
+}
+
 localStorage.setItem("fr_products",JSON.stringify(products));
 }
 
@@ -112,6 +124,7 @@ document.getElementById("productList").innerHTML=products.map((p,i)=>`
 <img src="${safe(p.image)}" alt="${safe(p.name)}">
 <h3>${safe(p.name)}</h3>
 <p class="price">৳${p.price}</p>
+<p>Sizes: ${p.sizes ? p.sizes.join(", ") : ""}</p>
 <button onclick="selectProduct(${i})">Order Now</button>
 </div>`).join("");
 showManage();
