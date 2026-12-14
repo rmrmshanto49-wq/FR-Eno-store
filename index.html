@@ -105,21 +105,12 @@ const whatsappNumber = "01861614695";
   
 function save(){
   localStorage.setItem("fr_products", JSON.stringify(products));
-}
-
-// Green Hoodie যোগ করা
-if (!products.some(p => p.name === "Green Hoodie")) {
-  products.push({
-    name: "Green Hoodie",
-    price: 650,
-    image: "green-hoodie.webp",
-    category: "Men's Fashion",
-    color: "Dark Green",
-    sizes: ["M", "L", "XL"]
-  });
-  save();
-}
-
+name: "Green Hoodie",
+price: 650,
+image: "green-hoodie.webp",
+category: "Men's Fashion",
+color: "Dark Green",
+sizes: ["M", "L", "XL"]
 
 function showProducts(){
 document.getElementById("productList").innerHTML=products.map((p,i)=>`
