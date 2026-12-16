@@ -139,6 +139,12 @@ footer{
 
 <form id="orderForm">
 <input id="customer" placeholder="আপনার নাম" required>
+  <select id="productSize" required>
+  <option value="">সাইজ নির্বাচন করুন</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
 <input id="mobile" placeholder="মোবাইল নম্বর" required>
 <textarea id="address" placeholder="সম্পূর্ণ ঠিকানা" required></textarea>
 <input id="productName" placeholder="প্রোডাক্টের নাম" required>
@@ -254,11 +260,25 @@ function safe(s){
 
 // Select product
 function selectProduct(i){
- document.getElementById("productName").value=
- products[i].name;
+  let p = products[i];
 
- document.getElementById("order").scrollIntoView({
-  behavior:"smooth"
+  document.getElementById("productName").value = p.name;
+
+  let size = document.getElementById("productSize");
+
+  size.innerHTML = '<option value="">সাইজ নির্বাচন করুন</option>';
+
+  (p.sizes || []).forEach(s => {
+    let option = document.createElement("option");
+    option.value = s;
+    option.textContent = s;
+    size.appendChild(option);
+  });
+
+  document.getElementById("order").scrollIntoView({
+    behavior: "smooth"
+  });
+}
  });
 }
 
@@ -306,6 +326,8 @@ document.getElementById("orderForm")
   mobile:document.getElementById("mobile").value,
   address:document.getElementById("address").value,
   product:document.getElementById("productName").value,
+   size: document.getElementById("productSize").value,
+   Size: ${document.getElementById("productSize").value}
   date:new Date().toLocaleString()
  });
 
@@ -384,3 +406,4 @@ showProducts();
 
 </body>
 </html>
+
