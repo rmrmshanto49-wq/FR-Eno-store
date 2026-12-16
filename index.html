@@ -5,31 +5,108 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FR ENO STORE</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f8ff;color:#172b4d}
-header{background:#0756c9;color:white;padding:20px;text-align:center}
-header h1{margin:0;font-size:28px}
-nav{background:white;padding:13px;text-align:center;position:sticky;top:0;box-shadow:0 2px 8px #ddd;z-index:2}
-nav a{color:#0756c9;text-decoration:none;font-weight:bold;margin:0 12px}
-.hero{background:linear-gradient(120deg,#0756c9,#48a4ff);color:white;text-align:center;padding:55px 15px}
-.hero h2{font-size:30px}
-button{background:#0756c9;color:white;border:0;padding:11px 18px;border-radius:7px;cursor:pointer;font-weight:bold}
-button:hover{background:#003c91}
-section{padding:25px 15px;max-width:1100px;margin:auto}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f8ff;
+ color:#172b4d
+}
+header{
+ background:#0756c9;
+ color:white;
+ padding:20px;
+ text-align:center
+}
+header h1{margin:0}
+nav{
+ background:white;
+ padding:13px;
+ text-align:center;
+ position:sticky;
+ top:0;
+ z-index:2
+}
+nav a{
+ color:#0756c9;
+ text-decoration:none;
+ font-weight:bold;
+ margin:0 10px
+}
+.hero{
+ background:linear-gradient(120deg,#0756c9,#48a4ff);
+ color:white;
+ text-align:center;
+ padding:45px 15px
+}
+button{
+ background:#0756c9;
+ color:white;
+ border:0;
+ padding:11px 16px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+ margin:3px
+}
+section{
+ padding:25px 15px;
+ max-width:1100px;
+ margin:auto
+}
 h2{text-align:center;color:#0756c9}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:white;border-radius:12px;padding:12px;box-shadow:0 3px 12px #dce7f7;text-align:center}
-.card img{width:100%;height:180px;object-fit:cover;border-radius:9px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px
+}
+.card{
+ background:white;
+ border-radius:12px;
+ padding:12px;
+ box-shadow:0 3px 12px #dce7f7;
+ text-align:center
+}
+.card img{
+ width:100%;
+ height:220px;
+ object-fit:contain;
+ border-radius:9px
+}
 .card h3{margin:10px 0}
-.price{color:#0756c9;font-weight:bold;font-size:20px}
-form{background:white;padding:20px;border-radius:12px;max-width:500px;margin:auto;box-shadow:0 3px 12px #ddd}
-input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #b8cce8;border-radius:7px;font-size:15px}
-footer{background:#0756c9;color:white;text-align:center;padding:25px}
-.admin{background:white;border-radius:10px;padding:18px;margin:20px auto;max-width:600px}
+.price{
+ color:#0756c9;
+ font-weight:bold;
+ font-size:22px
+}
+form,.admin{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ max-width:500px;
+ margin:20px auto;
+ box-shadow:0 3px 12px #ddd
+}
+input,textarea{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border:1px solid #b8cce8;
+ border-radius:7px;
+ font-size:15px
+}
 .hidden{display:none}
+footer{
+ background:#0756c9;
+ color:white;
+ text-align:center;
+ padding:25px
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -45,9 +122,11 @@ footer{background:#0756c9;color:white;text-align:center;padding:25px}
 </nav>
 
 <div class="hero" id="home">
-<h2>Welcome to FR ENO STORE</h2>
+<h2 style="color:white">Welcome to FR ENO STORE</h2>
 <p>Shop Your Favourite Products Online!</p>
-<a href="#products"><button style="background:white;color:#0756c9">Shop Now</button></a>
+<a href="#products">
+<button style="background:white;color:#0756c9">Shop Now</button>
+</a>
 </div>
 
 <section id="products">
@@ -57,6 +136,7 @@ footer{background:#0756c9;color:white;text-align:center;padding:25px}
 
 <section id="order">
 <h2>Place Your Order</h2>
+
 <form id="orderForm">
 <input id="customer" placeholder="আপনার নাম" required>
 <input id="mobile" placeholder="মোবাইল নম্বর" required>
@@ -65,21 +145,25 @@ footer{background:#0756c9;color:white;text-align:center;padding:25px}
 <button type="submit">Confirm Order</button>
 <button type="button" onclick="whatsappOrder()">Order on WhatsApp</button>
 </form>
+
 <p id="orderMessage" style="text-align:center;color:green"></p>
 </section>
 
 <section id="admin">
 <h2>Admin Dashboard</h2>
+
 <div class="admin">
-<p>অ্যাডমিন প্যানেল খুলতে পাসকোড দিন।</p>
+<p>অ্যাডমিন প্যানেল খুলতে PIN দিন।</p>
 <input type="password" id="pin" placeholder="Admin PIN">
 <button onclick="login()">Login</button>
+
 <div id="adminPanel" class="hidden">
 <h3>Add New Product</h3>
 <input id="newName" placeholder="Product Name">
 <input id="newPrice" type="number" placeholder="Price">
-<input id="newImage" placeholder="Image URL">
+<input id="newImage" placeholder="Image filename or URL">
 <button onclick="addProduct()">Add Product</button>
+
 <h3>Manage Products</h3>
 <div id="manageList"></div>
 </div>
@@ -93,101 +177,210 @@ footer{background:#0756c9;color:white;text-align:center;padding:25px}
 </footer>
 
 <script>
-let products = JSON.parse(localStorage.getItem("fr_products") || "null") || [
-{name:"Sample Product 1",price:500,image:"https://placehold.co/400x300?text=Product+1"},
-{name:"Sample Product 2",price:800,image:"https://placehold.co/400x300?text=Product+2"},
-{name:"Sample Product 3",price:1200,image:"https://placehold.co/400x300?text=Product+3"}
-];
 
-// নিজের WhatsApp নম্বর country code সহ বসান
-const whatsappNumber = "01861614695";
+// Load saved products
+let products = [];
 
-  
+try {
+ products = JSON.parse(
+ localStorage.getItem("fr_products") || "[]"
+ );
+ if(!Array.isArray(products)) products=[];
+} catch(e) {
+ products=[];
+}
+
+// Add Green Hoodie automatically if missing
+if(!products.some(p=>p.name==="Green Hoodie")){
+ products.push({
+  name:"Green Hoodie",
+  price:650,
+  image:"green-hoodie.webp",
+  category:"Men's Fashion",
+  color:"Dark Green",
+  sizes:["M","L","XL"]
+ });
+}
+
+// Save products
 function save(){
-  localStorage.setItem("fr_products", JSON.stringify(products));
-name: "Green Hoodie",
-price: 650,
-image: "green-hoodie.webp",
-category: "Men's Fashion",
-color: "Dark Green",
-sizes: ["M", "L", "XL"]
+ localStorage.setItem(
+  "fr_products",
+  JSON.stringify(products)
+ );
+}
 
+// Display products
 function showProducts(){
-document.getElementById("productList").innerHTML=products.map((p,i)=>`
-<div class="card">
-<img src="${safe(p.image)}" alt="${safe(p.name)}">
-<h3>${safe(p.name)}</h3>
-<p class="price">৳${p.price}</p>
-<p>Sizes: ${p.sizes ? p.sizes.join(", ") : ""}</p>
-<button onclick="selectProduct(${i})">Order Now</button>
-</div>`).join("");
-showManage();
+
+ document.getElementById("productList").innerHTML=
+ products.map((p,i)=>`
+ <div class="card">
+
+ <img src="${safe(p.image)}"
+ alt="${safe(p.name)}"
+ onerror="this.style.display='none'">
+
+ <h3>${safe(p.name)}</h3>
+
+ <p class="price">৳${p.price}</p>
+
+ <p>${safe(p.category || "")}</p>
+
+ <p>Sizes: ${
+  Array.isArray(p.sizes) ? p.sizes.join(", ") : "Available"
+ }</p>
+
+ <button onclick="selectProduct(${i})">
+ Order Now
+ </button>
+
+ </div>
+ `).join("");
+
+ showManage();
 }
 
+// Protect displayed text
 function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
 
+// Select product
 function selectProduct(i){
-document.getElementById("productName").value=products[i].name;
-document.getElementById("order").scrollIntoView({behavior:"smooth"});
+ document.getElementById("productName").value=
+ products[i].name;
+
+ document.getElementById("order").scrollIntoView({
+  behavior:"smooth"
+ });
 }
 
+// WhatsApp order
 function whatsappOrder(){
-let msg=`FR ENO STORE Order
-Name: ${customer.value}
-Mobile: ${mobile.value}
-Address: ${address.value}
-Product: ${productName.value}`;
-if(!customer.value||!mobile.value||!address.value||!productName.value){
-alert("সব তথ্য পূরণ করুন");return;
-}
-window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(msg),"_blank");
+
+ let customer=document.getElementById("customer").value;
+ let mobile=document.getElementById("mobile").value;
+ let address=document.getElementById("address").value;
+ let product=document.getElementById("productName").value;
+
+ if(!customer||!mobile||!address||!product){
+  alert("সব তথ্য পূরণ করুন");
+  return;
+ }
+
+ let msg=`FR ENO STORE Order
+Name: ${customer}
+Mobile: ${mobile}
+Address: ${address}
+Product: ${product}`;
+
+ // নিজের WhatsApp নম্বর country code সহ বসান
+ let whatsappNumber="8801861614695";
+
+ window.open(
+  "https://wa.me/"+whatsappNumber+
+  "?text="+encodeURIComponent(msg),
+  "_blank"
+ );
 }
 
-document.getElementById("orderForm").addEventListener("submit",function(e){
-e.preventDefault();
-let orders=JSON.parse(localStorage.getItem("fr_orders")||"[]");
-orders.push({
-name:customer.value,
-mobile:mobile.value,
-address:address.value,
-product:productName.value,
-date:new Date().toLocaleString()
-});
-localStorage.setItem("fr_orders",JSON.stringify(orders));
-document.getElementById("orderMessage").innerText="আপনার অর্ডারটি এই ডিভাইসে সংরক্ষিত হয়েছে।";
-this.reset();
+// Confirm order
+document.getElementById("orderForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ let orders=JSON.parse(
+  localStorage.getItem("fr_orders")||"[]"
+ );
+
+ orders.push({
+  name:document.getElementById("customer").value,
+  mobile:document.getElementById("mobile").value,
+  address:document.getElementById("address").value,
+  product:document.getElementById("productName").value,
+  date:new Date().toLocaleString()
+ });
+
+ localStorage.setItem("fr_orders",JSON.stringify(orders));
+
+ document.getElementById("orderMessage").innerText=
+ "আপনার অর্ডারটি এই ডিভাইসে সংরক্ষিত হয়েছে।";
+
+ this.reset();
 });
 
+// Admin login
 function login(){
-if(pin.value==="1234"){
-adminPanel.classList.remove("hidden");
-}else alert("ভুল PIN");
+
+ if(document.getElementById("pin").value==="1234"){
+  document.getElementById("adminPanel")
+  .classList.remove("hidden");
+ }else{
+  alert("ভুল PIN");
+ }
 }
 
+// Add product
 function addProduct(){
-if(!newName.value||!newPrice.value||!newImage.value){
-alert("সব তথ্য দিন");return;
-}
-products.push({name:newName.value,price:Number(newPrice.value),image:newImage.value});
-save();showProducts();
-newName.value="";newPrice.value="";newImage.value="";
+
+ let name=document.getElementById("newName").value;
+ let price=document.getElementById("newPrice").value;
+ let image=document.getElementById("newImage").value;
+
+ if(!name||!price||!image){
+  alert("সব তথ্য দিন");
+  return;
+ }
+
+ products.push({
+  name:name,
+  price:Number(price),
+  image:image,
+  sizes:[]
+ });
+
+ save();
+ showProducts();
+
+ document.getElementById("newName").value="";
+ document.getElementById("newPrice").value="";
+ document.getElementById("newImage").value="";
 }
 
+// Manage products
 function showManage(){
-let el=document.getElementById("manageList");
-if(!el)return;
-el.innerHTML=products.map((p,i)=>`
-<p>${safe(p.name)} — ৳${p.price}
-<button onclick="deleteProduct(${i})">Delete</button></p>`).join("");
+
+ let el=document.getElementById("manageList");
+ if(!el)return;
+
+ el.innerHTML=products.map((p,i)=>`
+ <p>
+ ${safe(p.name)} — ৳${p.price}
+ <button onclick="deleteProduct(${i})">Delete</button>
+ </p>
+ `).join("");
 }
 
+// Delete product
 function deleteProduct(i){
-products.splice(i,1);save();showProducts();
+ products.splice(i,1);
+ save();
+ showProducts();
 }
 
+// Initialize
+save();
 showProducts();
+
 </script>
+
 </body>
 </html>
